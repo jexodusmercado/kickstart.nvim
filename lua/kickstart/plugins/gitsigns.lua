@@ -55,6 +55,11 @@ return {
       -- Toggles
       map('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = '[T]oggle git show [b]lame line' })
       map('n', '<leader>tw', gitsigns.toggle_word_diff, { desc = '[T]oggle git intra-line [w]ord diff' })
+      map('n', '<leader>tD', function()
+        local on = gitsigns.toggle_deleted()
+        gitsigns.toggle_linehl(on)
+        gitsigns.toggle_word_diff(on)
+      end, { desc = '[T]oggle git [D]iff review mode' })
 
       -- Text object
       map({ 'o', 'x' }, 'ih', gitsigns.select_hunk)
